@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LeadFlow CRM - Client Lead Management System
 
-## Getting Started
+LeadFlow CRM is a Mini CRM application built for **Future Interns Full Stack Web Development Task 2**.
 
-First, run the development server:
+It helps admins manage client leads, track lead status, add follow-up notes, and monitor conversions from a secure dashboard.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Admin login using Firebase Authentication
+- Protected CRM dashboard
+- Add new client leads
+- View all leads
+- Search leads by name, email, phone, or source
+- Filter leads by status
+- Update lead status: New, Contacted, Converted
+- Edit follow-up notes
+- Delete leads with confirmation
+- Analytics dashboard with charts
+- Settings page
+- Responsive professional CRM UI
+- Firebase Firestore database
+- Toast notifications
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Firebase Authentication
+- Firebase Firestore
+- Recharts
+- Lucide React
+- React Hot Toast
+- Vercel
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```txt
+future-fs-02
+├── app
+│   ├── analytics
+│   ├── dashboard
+│   ├── leads
+│   ├── login
+│   ├── settings
+│   ├── globals.css
+│   └── layout.tsx
+├── components
+│   ├── DashboardCards.tsx
+│   ├── LeadForm.tsx
+│   ├── LeadTable.tsx
+│   ├── ProtectedRoute.tsx
+│   ├── Sidebar.tsx
+│   └── Topbar.tsx
+├── lib
+│   └── firebase.ts
+└── README.md
