@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { signInWithEmailAndPassword } from "firebase/auth";
-import { useRouter } from "next/navigation";
 import { auth } from "@/lib/firebase";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { FormEvent, useState } from "react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -13,13 +14,13 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleLogin = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setError("");
     setLoading(true);
 
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      await signInWithEmailAndPassword(auth, email.trim(), password);
       router.push("/dashboard");
     } catch {
       setError("Invalid email or password.");
@@ -36,81 +37,64 @@ export default function LoginPage() {
             LF
           </div>
 
-          <h1 className="mt-8 text-5xl font-black">LeadFlow CRM</h1>
+          <h1 className="mt-8 text-5xl font-black">Welcome back</h1>
 
           <p className="mt-5 max-w-md text-lg leading-8 text-purple-100">
-            A modern mini CRM for managing client leads, follow-ups, and
-            conversions from a secure admin dashboard.
+            Sign in to manage your business leads, follow-ups, analytics, and
+            customer conversions.
           </p>
         </div>
 
-        <div className="grid gap-5">
-          <div className="rounded-3xl bg-white/10 p-6 backdrop-blur">
-            <h3 className="text-xl font-black text-orange-300">
-              Manage Leads
-            </h3>
-            <p className="mt-2 text-sm leading-6 text-purple-100">
-              Store and organize incoming client enquiries in one dashboard.
-            </p>
-          </div>
-
-          <div className="rounded-3xl bg-white/10 p-6 backdrop-blur">
-            <h3 className="text-xl font-black text-orange-300">
-              Track Status
-            </h3>
-            <p className="mt-2 text-sm leading-6 text-purple-100">
-              Move leads from New to Contacted and Converted.
-            </p>
-          </div>
-
-          <div className="rounded-3xl bg-white/10 p-6 backdrop-blur">
-            <h3 className="text-xl font-black text-orange-300">
-              Follow Up
-            </h3>
-            <p className="mt-2 text-sm leading-6 text-purple-100">
-              Add follow-up notes and manage client conversations.
-            </p>
-          </div>
-        </div>
+        <Link
+          href="/"
+          className="w-fit rounded-xl border border-white/20 px-5 py-3 font-bold text-white hover:bg-white/10"
+        >
+          Back to Home
+        </Link>
       </section>
 
       <section className="flex items-center justify-center px-6">
         <div className="w-full max-w-md rounded-[2rem] border border-orange-100 bg-white p-8 shadow-2xl shadow-orange-100">
           <p className="text-sm font-black uppercase tracking-widest text-orange-500">
-            Admin Access
+            Business Login
           </p>
 
           <h2 className="mt-3 text-4xl font-black text-[#3b0764]">
-            Sign in to CRM
+            Sign in to LeadFlow
           </h2>
-
-          <p className="mt-3 text-slate-500">
-            Use your admin credentials to manage business leads.
-          </p>
 
           <form onSubmit={handleLogin} className="mt-8 space-y-4">
             <input
-              type="email"
               required
-              placeholder="Admin Email"
+              type="email"
+              placeholder="Business Email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-2xl border border-orange-100 bg-[#fff7ed] px-5 py-4 text-slate-900 outline-none transition focus:border-orange-400 focus:bg-white"
+              onChange={(event) => setEmail(event.target.value)}
+              className="w-full rounded-2xl border border-orange-100 bg-[#fff7ed] px-5 py-4 text-slate-900 outline-none focus:border-orange-400"
             />
 
             <input
-              type="password"
               required
-              placeholder="Admin Password"
+              type="password"
+              placeholder="Password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-2xl border border-orange-100 bg-[#fff7ed] px-5 py-4 text-slate-900 outline-none transition focus:border-orange-400 focus:bg-white"
+              onChange={(event) => setPassword(event.target.value)}
+              className="w-full rounded-2xl border border-orange-100 bg-[#fff7ed] px-5 py-4 text-slate-900 outline-none focus:border-orange-400"
             />
+
+            <div className="text-right">
+              <Link
+                href="/forgot-password"
+                className="text-sm font-bold text-[#7c3aed]"
+              >
+                Forgot Password?
+              </Link>
+            </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-2xl bg-[#7c3aed] px-6 py-4 font-black text-white shadow-lg shadow-purple-200 transition hover:-translate-y-0.5 hover:bg-[#6d28d9] disabled:opacity-60"
+              className="w-full rounded-2xl bg-[#7c3aed] px-6 py-4 font-black text-white shadow-lg shadow-purple-200 hover:bg-[#6d28d9] disabled:opacity-60"
             >
               {loading ? "Signing in..." : "Login"}
             </button>
@@ -121,6 +105,13 @@ export default function LoginPage() {
               {error}
             </p>
           )}
+
+          <p className="mt-6 text-center text-slate-500">
+            New business?{" "}
+            <Link href="/register" className="font-black text-[#7c3aed]">
+              Create an account
+            </Link>
+          </p>
         </div>
       </section>
     </main>
